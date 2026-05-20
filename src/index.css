@@ -1,0 +1,183 @@
+@import 'tailwindcss';
+
+/* ----------------------------------------------------------------------------
+   Sang's Atelier — design tokens
+   Warm ivory canvas · near-black ink · brass accent · editorial luxury
+---------------------------------------------------------------------------- */
+@theme {
+  --color-ink: #0c0a09;
+  --color-ink-soft: #1c1917;
+  --color-stone: #44403c;
+  --color-mist: #78716c;
+  --color-canvas: #f6f3ee;
+  --color-ivory: #fbfaf7;
+  --color-linen: #efeae1;
+  --color-brass: #b08423;
+  --color-brass-bright: #ca8a04;
+  --color-brass-pale: #e9d8a6;
+  --color-emerald-deep: #16332a;
+  --color-aqua-deep: #173b3f;
+  --color-crimson-deep: #3d1620;
+
+  --font-display: 'Fraunces', 'Times New Roman', serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.6;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background-color: var(--color-ink);
+    color: var(--color-brass-pale);
+  }
+
+  /* Refined, slim scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-canvas);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-stone);
+    border: 3px solid var(--color-canvas);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    line-height: 0.98;
+  }
+
+  /* Eyebrow / kicker label */
+  .kicker {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+  }
+
+  /* Paper-grain texture overlay used on dark panels */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Hairline divider */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--color-stone) 45%, transparent),
+      transparent
+    );
+  }
+
+  /* Form input shared style */
+  .field {
+    width: 100%;
+    border-radius: 2px;
+    border: 1px solid color-mix(in srgb, var(--color-stone) 28%, transparent);
+    background: var(--color-canvas);
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    color: var(--color-ink);
+    transition: border-color 0.2s var(--ease-luxe);
+  }
+  .field::placeholder {
+    color: var(--color-mist);
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brass-bright);
+  }
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 38s linear infinite;
+}
+.marquee-pause:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slow drift for ambient artwork */
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+.animate-drift {
+  animation: drift 9s var(--ease-luxe) infinite;
+}
